@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogue Complet | Hamid Fragrance</title>
+    <style>
+        /* Style Palace Noir et Or - Version Épurée */
+        body { background: #000; color: #fff; font-family: 'Segoe UI', sans-serif; margin: 0; }
+        
+        header { 
+            background: #000; 
+            color: #d4af37; 
+            padding: 40px 20px 20px 20px; 
+            text-align: center; 
+            border-bottom: 1px solid #1a1a1a;
+            position: sticky; top: 0; z-index: 100; 
+        }
+
+        h1 { 
+            margin: 0; 
+            font-weight: 300; 
+            letter-spacing: 8px; 
+            text-transform: uppercase; 
+            font-size: 1.5rem; 
+        }
+
+        /* Nouvelle navigation discrète et centrée */
+        .sub-nav {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+        }
+
+        .sub-nav a {
+            color: #888;
+            text-decoration: none;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: 0.3s;
+            border-bottom: 1px solid transparent;
+            padding-bottom: 5px;
+        }
+
+        .sub-nav a:hover {
+            color: #d4af37;
+            border-bottom: 1px solid #d4af37;
+        }
+
+        .counter { 
+            color: #444; 
+            font-size: 0.7rem; 
+            margin-top: 15px; 
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Grille des produits */
+        .product-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 15px; padding: 30px; 
+            max-width: 1200px; margin: auto; 
+        }
+
+        @media (min-width: 768px) { .product-grid { grid-template-columns: repeat(4, 1fr); } }
+
+        .card { 
+            background: #0a0a0a; 
+            border-radius: 5px; 
+            border: 1px solid #1a1a1a; 
+            text-align: center; 
+            padding: 25px 10px; 
+            transition: 0.4s; 
+        }
+
+        .card:hover { 
+            border-color: #d4af37; 
+            transform: translateY(-5px); 
+            background: #111;
+        }
+
+        .brand-name { 
+            color: #d4af37; 
+            font-size: 0.65rem; 
+            text-transform: uppercase; 
+            letter-spacing: 3px; 
+            margin-bottom: 10px;
+        }
+
+        .card h3 { 
+            font-size: 0.85rem; 
+            margin: 5px 10px; 
+            color: #fff; 
+            height: 35px; 
+            overflow: hidden; 
+            font-weight: 300; 
+            letter-spacing: 1px;
+        }
+
+        .price { 
+            color: #fff; 
+            font-weight: bold; 
+            font-size: 1rem; 
+            display: block; 
+            margin: 15px 0; 
+            opacity: 0.9;
+        }
+
+        .btn-buy { 
+            background: transparent; 
+            color: #d4af37; 
+            border: 1px solid #d4af37; 
+            padding: 8px 15px; 
+            border-radius: 2px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            text-transform: uppercase;
+            font-size: 0.6rem;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .btn-buy:hover {
+            background: #d4af37;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>HAMID FRAGRANCE</h1>
+        
+        <div class="sub-nav">
+            <a href="index.html">Accueil</a>
+            <a href="CV.html">Maisons</a>
+        </div>
+
+        <div class="counter" id="itemCount">Chargement du catalogue...</div>
+    </header>
+
+    <div class="product-grid" id="fullContainer"></div>
+
+    <script src="database.js"></script>
+
+    <script>
+        const container = document.getElementById('fullContainer');
+        const counter = document.getElementById('itemCount');
+
+        if (typeof database !== 'undefined') {
+            counter.innerText = database.length + " Parfums d'exception";
+
+            database.forEach(p => {
+                container.innerHTML += `
+                    <div class="card">
+                        <div class="brand-name">${p.brand}</div>
+                        <h3>${p.name}</h3>
+                        <span class="price">${p.price} TND</span>
+                        <button class="btn-buy" onclick="alert('Ajouté à la sélection')">Acheter</button>
+                    </div>`;
+            });
+        } else {
+            counter.innerText = "Erreur de connexion à la base de données.";
+        }
+    </script>
+</body>
+</html>

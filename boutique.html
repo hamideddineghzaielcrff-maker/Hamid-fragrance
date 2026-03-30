@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Collections | Hamid Fragrance</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Style "Palace" pour les marques */
+        .brands-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; padding: 20px; }
+        @media (min-width: 768px) { .brands-grid { grid-template-columns: repeat(4, 1fr); } }
+
+        .brand-card {
+            background: #1a1a1a;
+            color: #d4af37;
+            padding: 40px 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+        .brand-card:hover {
+            border-color: #d4af37;
+            background: #000;
+            transform: scale(1.05);
+        }
+        .brand-card h3 { font-size: 18px; margin: 0; font-weight: normal; }
+        .brand-card p { font-size: 10px; color: #fff; margin-top: 10px; opacity: 0.7; }
+    </style>
+</head>
+<body>
+    <nav class="main-nav" style="text-align:center; padding: 20px; border-bottom:1px solid #eee;">
+        <a href="index.html" style="color:#d4af37; text-decoration:none;">← ACCUEIL</a>
+        <span style="font-weight:bold; letter-spacing:2px; margin-left:20px;">NOS MAISONS</span>
+    </nav>
+
+    <div class="brands-grid" id="brandsContainer">
+        </div>
+
+    <script src="database.js"></script>
+    <script>
+        const container = document.getElementById('brandsContainer');
+        if (typeof database !== 'undefined') {
+            const brands = [...new Set(database.map(p => p.brand))].sort();
+            brands.forEach(brand => {
+                container.innerHTML += `
+                    <div class="brand-card" onclick="window.location.href='produits.html?brand=${encodeURIComponent(brand)}'">
+                        <h3>${brand}</h3>
+                        <p>DÉCOUVRIR</p>
+                    </div>`;
+            });
+        }
+    </script>
+</body>
+</html>
